@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polaris Energy | Powering the World</title>
+    <link rel="icon" type="image/svg+xml" href="https://api.iconify.design/lucide/zap.svg?color=%23ffb51b">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="topbar">
+    <img src="https://api.iconify.design/lucide/zap.svg?color=%23ffb51b" alt="Polaris Energy lightning logo">
+    <div id="tile">Polaris Energy</div>
+    <button onclick="topFunction()">Home</button>
+    <button onclick="document.getElementById('d2').scrollIntoView({behavior:'smooth'})">Opportunity</button>
+    <button onclick="document.getElementById('d3').scrollIntoView({behavior:'smooth'})">Impact</button>
+    <button onclick="document.getElementById('d6').scrollIntoView({behavior:'smooth'})">Our Vision</button>
+</div>
+
+<div id="d1">
+    <button id="srco" aria-label="Scroll to the next section"></button>
+    <div id="fi1">Powering the World</div>
+    <div id="fii1">Prospering Our Future</div>
+    <div id="fiii1">Unlocking the Arctic’s untapped resources to deliver reliable global energy and build thriving communities at home.</div>
+    <div id="fiimg"><img src="https://api.iconify.design/lucide/globe-2.svg?color=%23ffb51b" alt="Globe representing global energy security"></div>
+</div>
+
+<div id="d2">
+    <button id="srcol" aria-label="Scroll to the next section"></button>
+    <div id="fi2">01</div>
+    <div id="fii2">22% Global Energy Security</div>
+    <div id="fiii2">The Arctic holds an estimated 22% of the world’s undiscovered oil and gas. Responsible development of these resources can help diversify global energy supplies, support more stable fuel markets, and provide reliable power for growing economies worldwide.</div>
+    <div id="fiimg2"><img src="https://api.iconify.design/lucide/zap.svg" alt="Energy and electricity icon"></div>
+</div>
+
+<div id="d3">
+    <button id="srco" aria-label="Scroll to the next section"></button>
+    <div id="fi3">02</div>
+    <div id="fii3">50,000+ High-Paying Jobs</div>
+    <div id="fiii3">Arctic energy operations are projected to generate tens of thousands of direct and indirect careers. Opportunities could span engineering, skilled trades, logistics, technology, and local services, with salaries presented in the project reference as 40% above the national average.</div>
+    <div id="fiimg3"><img src="https://api.iconify.design/lucide/briefcase-business.svg" alt="Briefcase representing employment opportunities"></div>
+</div>
+
+<div id="d4">
+    <button id="srcol" aria-label="Scroll to the next section"></button>
+    <div id="fi4">03</div>
+    <div id="fii4">$1.5B Infrastructure & Safe Tech</div>
+    <div id="fiii4">Polaris Energy’s proposed $1.5 billion investment would support northern roads, schools, healthcare, and modern energy infrastructure. The project vision includes advanced monitoring and AI-assisted leak detection, alongside reinforced systems designed for demanding Arctic conditions.</div>
+    <div id="fiimg4"><img src="https://api.iconify.design/lucide/shield-check.svg" alt="Shield representing safety and protection"></div>
+</div>
+
+<div id="d5">
+    <button id="srco" aria-label="Scroll to the next section"></button>
+    <div id="fi5">04</div>
+    <div id="fii5">Building Stronger Northern Communities</div>
+    <div id="fiii5">Long-term energy development can create opportunities for local businesses, training, and skilled employment. Investment in transport links and essential services can also improve access to healthcare, education, and other community infrastructure. Meaningful progress depends on working with northern and Indigenous communities and respecting local priorities.</div>
+    <div id="fiimg5"><img src="https://api.iconify.design/lucide/users.svg" alt="People representing local communities"></div>
+</div>
+
+<div id="d6">
+    <div id="fi6">05</div>
+    <div id="fii6">A Responsible Energy Future</div>
+    <div id="fiii6">The Arctic is a sensitive environment with unique ecosystems and communities. Any development must put safety, environmental protection, transparent oversight, and meaningful community partnership at the centre of its planning. Polaris Energy’s vision is to pair dependable energy with durable infrastructure and long-term opportunity for the North.</div>
+    <div id="fiimg6"><img src="https://api.iconify.design/lucide/leaf.svg" alt="Leaf representing environmental responsibility"></div>
+</div>
+
+<script>
+function topFunction() {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+const topbar = document.getElementById("topbar");
+const sections = document.querySelectorAll("#d1, #d2, #d3, #d4, #d5, #d6");
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            if (["d2", "d4", "d6"].includes(entry.target.id)) {
+                topbar.classList.add("light");
+            } else {
+                topbar.classList.remove("light");
+            }
+        }
+    });
+}, { rootMargin: "-100px 0px -80% 0px", threshold: 0 });
+
+sections.forEach(section => observer.observe(section));
+
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("load", () => window.scrollTo(0, 0));
+
+document.querySelectorAll("#srco, #srcol").forEach(button => {
+    button.addEventListener("click", () => {
+        const currentSection = button.closest("#d1, #d2, #d3, #d4, #d5, #d6");
+        const nextSection = currentSection?.nextElementSibling;
+        if (nextSection) nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+});
+</script>
+</body>
+</html>
